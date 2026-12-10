@@ -14,6 +14,9 @@
 <a href="https://github.com/SuperNovaMG?tab=repositories">
   <img src="https://img.shields.io/badge/Projects-Explore-6C5CE7?style=for-the-badge&logo=github" />
 </a>
+<a href="https://supernovamg.github.io/SuperNovaMG/">
+  <img src="https://img.shields.io/badge/Website-SuperNovaMG-8AC926?style=for-the-badge&logo=googlechrome&logoColor=white" />
+</a>
 
 </div>
 
