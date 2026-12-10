@@ -589,6 +589,17 @@ html[data-theme="light"] footer{background:rgba(255,255,255,.7)}
 html[data-theme="light"] ::-webkit-scrollbar-track{background:#e6f4ea}
 html[data-theme="light"] ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#22c55e,#15803d);border-color:#e6f4ea}
 @media(max-width:760px){html[data-theme="light"] .nav-links{background:rgba(248,253,249,.97)}}
+/* ===== MOBILE CARD FIX (2026-12-11): phone par card text kabhi-kabhi blank ho raha tha.
+   Wajah: backdrop-filter + preserve-3d/translateZ + will-change ka Android Chrome
+   compositor bug. Phone par ye heavy effects off, content hamesha visible. ===== */
+@media(max-width:760px){
+  .reveal{opacity:1 !important;transform:none !important;transition:none !important}
+  .card,.skill,.stat,.about-card,.support-hero,.contact-card{
+    backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+    transform-style:flat !important;will-change:auto !important}
+  .card .p-icon,.card h3{transform:none !important}
+  .card::before{display:none}
+}
 </style>
 </head>
 <body>
@@ -1000,7 +1011,7 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb{background:linear-gradient(18
           io.unobserve(entry.target);
         }
       });
-    }, {threshold: 0.12});
+    }, {threshold: 0, rootMargin: "0px 0px -4% 0px"});
     revealEls.forEach(function(el){ io.observe(el); });
   }
 
